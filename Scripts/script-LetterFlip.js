@@ -101,7 +101,7 @@ function setupCard(container) {
         // Coast: keep the current speed and ease out to a stop. With an
         // ease-out curve that starts COAST_START_SLOPE times faster than
         // linear, distance = speed * duration / COAST_START_SLOPE.
-        const coastDuration = cssTime('--letter-flip-coast-duration', 500);
+        const coastDuration = cssTime('--letter-flip-coast-duration', 300);
         const from = angle();
         const coastTarget = Math.min(0, Math.max(FLIPPED,
             from + (speed() * coastDuration) / COAST_START_SLOPE));
