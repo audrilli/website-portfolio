@@ -1,13 +1,16 @@
-/* Btn-text hover (header and footer): a pink fill sweeps in from the
-   left, as on the previous site's header buttons (.buttonLinks). */
+/* Btn-text hover (header, footer and the project link buttons): a pink
+   fill sweeps in from the left, as on the previous site's header buttons
+   (.buttonLinks). The footer grid icon turns pink. */
 
 :root {
   --btn-hover-color: #ff00aa80; /* site hover accent, 50% opacity */
   --btn-hover-duration: 0.8s;
+  --icon-hover-color: #ff00aa;  /* site hover accent, as on the logo */
 }
 
 .Header .Btn-text,
-.Footer .Btn-text {
+.Footer .Btn-text,
+.container-buttons .Btn-text {
   cursor: pointer;
   box-shadow: inset 0 0 0 0 var(--btn-hover-color);
   transition: box-shadow var(--btn-hover-duration) ease;
@@ -15,6 +18,21 @@
 
 /* The inset shadow is wider than any button, so it fills it completely */
 .Header .Btn-text:hover,
-.Footer .Btn-text:hover {
+.Footer .Btn-text:hover,
+.container-buttons .Btn-text:hover {
   box-shadow: inset 400px 0 0 0 var(--btn-hover-color);
+}
+
+/* Grid icon: the SVG is a mask over a color fill, so it can turn pink */
+.icon-grid {
+  display: block;
+  cursor: pointer;
+  background-color: var(--colors-darkgray-text-default);
+  -webkit-mask: var(--src) center / 100% 100% no-repeat;
+  mask: var(--src) center / 100% 100% no-repeat;
+  transition: background-color var(--btn-hover-duration) ease;
+}
+
+.icon-grid:hover {
+  background-color: var(--icon-hover-color);
 }
