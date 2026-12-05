@@ -7,6 +7,8 @@
   --btn-hover-color: #ff00aa80; /* site hover accent, 50% opacity */
   --btn-hover-duration: 0.8s;
   --icon-hover-color: #ff00aa;  /* site hover accent, as on the logo */
+  --btn-disabled-bg: #f0f0f0;
+  --btn-disabled-color: #a6a6a6;
 }
 
 /* The opacity transition is for the header/footer scrolling fade
@@ -22,6 +24,23 @@
 /* The inset shadow is wider than any button, so it fills it completely */
 .Btn-text:hover {
   box-shadow: inset 400px 0 0 0 var(--btn-hover-color);
+}
+
+/* Disabled Btn-text: set aria-disabled="true" on the button.
+   Muted colors, no hover sweep, not clickable. */
+.Btn-text[aria-disabled="true"],
+.Btn-text[aria-disabled="true"]:hover {
+  cursor: not-allowed;
+  background-color: var(--btn-disabled-bg);
+  box-shadow: none;
+}
+
+.Btn-text[aria-disabled="true"] .copy-subtitle {
+  color: var(--btn-disabled-color);
+}
+
+.Btn-text[aria-disabled="true"] .Icon {
+  opacity: 0.4;
 }
 
 /* Grid icon: the SVG is a mask over a color fill, so it can turn pink */
