@@ -17,7 +17,7 @@ const CAMERA_DIRECTION = new THREE.Vector3(1, 0.42, 0.42).normalize(); // view f
 const FOV = 30;
 const FILL = 0.95;            // share of the container the vehicle fills
 const EOD_EASING = 4;         // higher = EOD catches up with the pointer faster
-const TURRET_DELAY = 0.9;     // seconds the turret and gun run behind the EOD
+const TURRET_DELAY = 0.4;     // seconds the turret and gun run behind the EOD
 const TURRET_EASING = 4;      // higher = turret and gun catch up faster
 const GUN_ELEVATION_MIN = THREE.MathUtils.degToRad(-5);
 const GUN_ELEVATION_MAX = THREE.MathUtils.degToRad(70);
