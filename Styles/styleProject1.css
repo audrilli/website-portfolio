@@ -4,8 +4,9 @@
    Uses the same frame system as styleLanding.css: --u is one Figma pixel
    scaled to the page width, elements sit at their Figma x/y (--x / --y in
    the HTML), vertically centered around the frame's middle (y = 540).
-   Reused from styleLanding.css: .Header, .Footer, .Logo, .Btn-text,
-   .iconPlaceholder, .copy-subtitle, .icon_arrow_sharp_down.
+   Reused from styleLanding.css: .Btn-text, .iconPlaceholder, .copy-subtitle,
+   .icon_arrow_sharp_down. Header and footer are the page-wide fixed ones
+   (styleHeaderScroll.css shows their "scrolling" state).
    Static only: no interaction yet. */
 
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap");
@@ -30,14 +31,6 @@
   left: calc(var(--x) * var(--u));
   top: calc(50% + (var(--y) - 540) * var(--u));
   margin: 0;
-}
-
-/* Header and Footer, state "scrolling": logo only, centered.
-   In Figma they lie below the page content (first layers in the frame). */
-.LandingPage-Scroll-3 .Header,
-.LandingPage-Scroll-3 .Footer {
-  z-index: 0;
-  justify-content: center;
 }
 
 /* Project name */

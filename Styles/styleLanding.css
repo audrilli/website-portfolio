@@ -113,10 +113,12 @@
   margin: 0;
 }
 
-/* ---- Header and Footer (Figma components, fixed pixel sizes) ---- */
+/* ---- Header and Footer (Figma components, fixed pixel sizes) ----
+   Fixed to the screen for the whole page; their "scrolling" state is in
+   styleHeaderScroll.css. */
 .Header,
 .Footer {
-  position: absolute;
+  position: fixed;
   z-index: 2;
   left: 0;
   width: 100%;
