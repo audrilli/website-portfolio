@@ -70,25 +70,21 @@ transformScale = 1.1;
     });
 
     
-    //Back to top Button
-    
+    // Old "Back to top" button, still used on about.html and the old
+    // project pages. index.html uses the footer button instead
+    // (Scripts/script-BackToTop.js), so this only runs where the old one exists.
     const backToTopButton = document.getElementById("btnUpTop");
-    const backToTopButtonContainer = document.getElementById("containerBtnUpTop")
+    const backToTopButtonContainer = document.getElementById("containerBtnUpTop");
 
-    // Smooth scroll to top on button click
-    backToTopButton.addEventListener("click", () => {
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth"
+    if (backToTopButton && backToTopButtonContainer) {
+      // Smooth scroll to top on button click
+      backToTopButton.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
       });
-    });
-    
-    // Toggle button visibility on scroll
-    window.addEventListener("scroll", () => {  // Corrected typo here
-      if (window.scrollY >= 500) {  // Adjusted threshold to 500px as per comment
-        backToTopButtonContainer.classList.add("visible");  // Show button when scrolled 500px
-      } else {
-        backToTopButtonContainer.classList.remove("visible"); // Hide button if scrolled less
-      }
-    });
+
+      // Show the button once scrolled 500px
+      window.addEventListener("scroll", () => {
+        backToTopButtonContainer.classList.toggle("visible", window.scrollY >= 500);
+      });
+    }
       
