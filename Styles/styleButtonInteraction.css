@@ -27,10 +27,10 @@
 }
 
 /* Disabled Btn-text: set aria-disabled="true" on the button.
-   Muted colors, no hover sweep, not clickable. */
+   Muted colors, no hover sweep, normal cursor. */
 .Btn-text[aria-disabled="true"],
 .Btn-text[aria-disabled="true"]:hover {
-  cursor: not-allowed;
+  cursor: default;
   background-color: var(--btn-disabled-bg);
   box-shadow: none;
 }
