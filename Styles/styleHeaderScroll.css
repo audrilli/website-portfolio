@@ -1,0 +1,75 @@
+/* Header and Footer, state "scrolling" (Figma components Header / Footer,
+   portfolio-website, node 2031:393).
+   While the page scrolls, the logo glides to the middle (header: from the
+   left, footer: from the right) and every other button fades out.
+   When scrolling stops, everything returns.
+   Behaviour: Scripts/script-HeaderScroll.js sets .is-scrolling and the
+   logo's distance to the middle (--logo-shift). */
+
+:root {
+  --header-logo-duration: 0.3s;     /* logo moves to / from the middle */
+  --header-fade-duration: 0.1s;     /* other buttons fade out / in */
+  --header-scroll-end-delay: 0.2s;  /* no scrolling this long = scroll ended */
+  --header-logo-easing: ease-in-out;
+}
+
+/* Background fade. Default state: white at the top (gradient-white).
+   Scrolling state: the Figma variant swaps to the opposite fade
+   (gradient-white-0-100). Both sit in layers and crossfade. */
+.Header,
+.Footer {
+  background: none;
+}
+
+.Header::before,
+.Header::after,
+.Footer::before,
+.Footer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("/Assets/LandingPage/gradient-white.png") center / 100% 100%;
+  transition: opacity var(--header-logo-duration) var(--header-logo-easing);
+  pointer-events: none;
+}
+
+.Header::after,
+.Footer::after {
+  background-image: url("/Assets/LandingPage/gradient-white-0-100.png");
+  opacity: 0;
+}
+
+.Header.is-scrolling::before,
+.Footer.is-scrolling::before {
+  opacity: 0;
+}
+
+.Header.is-scrolling::after,
+.Footer.is-scrolling::after {
+  opacity: 1;
+}
+
+.Header > .Logo,
+.Footer .Logo {
+  transition: transform var(--header-logo-duration) var(--header-logo-easing);
+}
+
+.Header.is-scrolling > .Logo,
+.Footer.is-scrolling .Logo {
+  transform: translateX(var(--logo-shift, 0px));
+}
+
+/* Everything except the logo */
+.Header > :not(.Logo),
+.Footer > :not(.container-icon-buttons),
+.Footer .container-icon-buttons > :not(.Logo) {
+  transition: opacity var(--header-fade-duration) ease;
+}
+
+.Header.is-scrolling > :not(.Logo),
+.Footer.is-scrolling > :not(.container-icon-buttons),
+.Footer.is-scrolling .container-icon-buttons > :not(.Logo) {
+  opacity: 0;
+  pointer-events: none;
+}
