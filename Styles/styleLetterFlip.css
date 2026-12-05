@@ -8,7 +8,7 @@
   --letter-flip-duration: 1.9s;        /* flip to the image (hover) */
   --letter-flip-back-duration: 2.8s;   /* flip back to the letter, slower */
   --letter-flip-back-delay: 0.6s;      /* wait before flipping back */
-  --letter-flip-coast-duration: 0.3s;  /* cursor leaves mid-flip: card keeps
+  --letter-flip-coast-duration: 0.9s;  /* cursor leaves mid-flip: card keeps
                                           turning and slows down this long */
   /* Slow start and end, fast middle (ease-in-out, quart) */
   --letter-flip-easing: cubic-bezier(0.76, 0, 0.24, 1);
