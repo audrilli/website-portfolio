@@ -7,15 +7,13 @@
    logo's distance to the middle (--logo-shift). */
 
 :root {
-  --header-logo-duration: 0.3s;     /* logo moves to / from the middle */
+  --header-logo-duration: 0.7s;     /* logo moves to / from the middle */
   --header-fade-duration: 0.1s;     /* other buttons fade out / in */
   --header-scroll-end-delay: 0.2s;  /* no scrolling this long = scroll ended */
   --header-logo-easing: ease-in-out;
 }
 
-/* Background fade. Default state: white at the top (gradient-white).
-   Scrolling state: the Figma variant swaps to the opposite fade
-   (gradient-white-0-100). Both sit in layers and crossfade. */
+
 .Header,
 .Footer {
   background: none;
@@ -29,14 +27,14 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: url("/Assets/LandingPage/gradient-white.png") center / 100% 100%;
+
   transition: opacity var(--header-logo-duration) var(--header-logo-easing);
   pointer-events: none;
 }
 
 .Header::after,
 .Footer::after {
-  background-image: url("/Assets/LandingPage/gradient-white-0-100.png");
+
   opacity: 0;
 }
 
