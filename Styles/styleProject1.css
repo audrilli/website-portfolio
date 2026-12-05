@@ -72,21 +72,21 @@
   width: calc(440 * var(--u));
 }
 
-/* Image frame 1152 x 840; the picture (1493 x 840) is centered and cropped */
+/* Image frame 1152 x 840, holds the three.js scene
+   (Scripts/script-ThreeTurret.js) */
 .container-img {
   width: calc(1152 * var(--u));
   height: calc(840 * var(--u));
   overflow: clip;
 }
 
-.LynxSR35-1 {
+.container-three-lynx {
   position: absolute;
-  left: calc(50% + 0.5 * var(--u));
-  top: 50%;
-  width: calc(1493 * var(--u));
-  height: calc(840 * var(--u));
-  transform: translate(-50%, -50%);
-  object-fit: cover;
+  inset: 0;
+}
+
+.container-three-lynx canvas {
+  display: block;
 }
 
 .container-buttons {
