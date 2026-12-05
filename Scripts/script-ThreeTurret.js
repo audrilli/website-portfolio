@@ -3,8 +3,9 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 // Rheinmetall section: Lynx with Skyranger 35 turret in "container-img".
-// The turret turns and the gun elevates towards the mouse pointer; the
-// EOD (sensor tower on the turret) follows the same path 0.9s later.
+// The EOD (sensor tower on the turret) follows the mouse pointer; the
+// turret and gun follow the EOD's path 0.9s later, like a sensor that
+// acquires a target before the weapon slews onto it.
 // Pivots come from the glb: Empty.turret, Empty.gun, Empty.eod
 // (the gun and the EOD sit on the turret, so they turn with it).
 
@@ -15,9 +16,9 @@ const MODEL_URL = new URL('../media/06_3D/02_SR/LynxSR35_V1.glb', import.meta.ur
 const CAMERA_DIRECTION = new THREE.Vector3(1, 0.42, 0.42).normalize(); // view from front-left, above
 const FOV = 30;
 const FILL = 0.95;            // share of the container the vehicle fills
+const EOD_EASING = 4;         // higher = EOD catches up with the pointer faster
+const TURRET_DELAY = 0.9;     // seconds the turret and gun run behind the EOD
 const TURRET_EASING = 4;      // higher = turret and gun catch up faster
-const EOD_DELAY = 0.9;        // seconds the EOD runs behind the turret
-const EOD_EASING = 4;
 const GUN_ELEVATION_MIN = THREE.MathUtils.degToRad(-5);
 const GUN_ELEVATION_MAX = THREE.MathUtils.degToRad(70);
 // Light: soft studio environment plus one key light from the upper left
@@ -154,14 +155,14 @@ function init() {
         );
     }
 
-    // ---- EOD delay: replay the turret's target path EOD_DELAY seconds late ----
-    const history = []; // { time, yaw }
+    // ---- Turret delay: replay the pointer path TURRET_DELAY seconds late ----
+    const history = []; // { time, yaw, elevation }
     let eodYaw = 0; // EOD direction in the vehicle's frame
 
-    function delayedYaw(now) {
-        history.push({ time: now, yaw: aim.yaw });
-        while (history.length > 1 && history[1].time <= now - EOD_DELAY) history.shift();
-        return history[0].yaw;
+    function delayedAim(now) {
+        history.push({ time: now, yaw: aim.yaw, elevation: aim.elevation });
+        while (history.length > 1 && history[1].time <= now - TURRET_DELAY) history.shift();
+        return history[0];
     }
 
     // ---- Motion helpers ----
@@ -178,13 +179,14 @@ function init() {
         const dt = Math.min(clock.getDelta(), 0.1);
         if (turret && gun && eod) {
             updateAim();
-            turret.rotation.y = turnTowards(turret.rotation.y, aim.yaw, TURRET_EASING, dt);
+            const late = delayedAim(clock.elapsedTime);
+            turret.rotation.y = turnTowards(turret.rotation.y, late.yaw, TURRET_EASING, dt);
             // Rotating around X turns +Z downwards, so elevation is negative
-            gun.rotation.x = THREE.MathUtils.lerp(gun.rotation.x, -aim.elevation, ease(TURRET_EASING, dt));
-            // The EOD eases towards the delayed aim in the vehicle's frame;
-            // it sits on the turret, so the turret's turn is taken off again
-            // (otherwise the turret would drag it along before its delay).
-            eodYaw = turnTowards(eodYaw, delayedYaw(clock.elapsedTime), EOD_EASING, dt);
+            gun.rotation.x = THREE.MathUtils.lerp(gun.rotation.x, -late.elevation, ease(TURRET_EASING, dt));
+            // The EOD eases towards the pointer in the vehicle's frame; it
+            // sits on the turret, so the turret's turn is taken off again
+            // (otherwise the turret would drag it along).
+            eodYaw = turnTowards(eodYaw, aim.yaw, EOD_EASING, dt);
             eod.rotation.y = wrap(eodYaw - turret.rotation.y);
         }
         renderer.render(scene, camera);
