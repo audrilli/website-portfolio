@@ -1,0 +1,112 @@
+/* Project 1 (Rheinmetall), the screen after the landing page.
+   Built from the Figma frame "LandingPage-Scroll 3"
+   (portfolio-website, node 2147:997). Class names are the Figma layer names.
+   Uses the same frame system as styleLanding.css: --u is one Figma pixel
+   scaled to the page width, elements sit at their Figma x/y (--x / --y in
+   the HTML), vertically centered around the frame's middle (y = 540).
+   Reused from styleLanding.css: .Header, .Footer, .Logo, .Btn-text,
+   .iconPlaceholder, .copy-subtitle, .icon_arrow_sharp_down.
+   Static only: no interaction yet. */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap");
+
+.LandingPage-Scroll-3 {
+  container-type: inline-size;
+  --u: calc(100cqw / 1920);
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: calc(1080 * var(--u));
+  overflow: clip;
+  background-color: #fff;
+}
+
+.LandingPage-Scroll-3 .title-project,
+.LandingPage-Scroll-3 .container-text,
+.LandingPage-Scroll-3 .container-img,
+.LandingPage-Scroll-3 .container-buttons,
+.LandingPage-Scroll-3 > .Btn-text {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(50% + (var(--y) - 540) * var(--u));
+  margin: 0;
+}
+
+/* Header and Footer, state "scrolling": logo only, centered.
+   In Figma they lie below the page content (first layers in the frame). */
+.LandingPage-Scroll-3 .Header,
+.LandingPage-Scroll-3 .Footer {
+  z-index: 0;
+  justify-content: center;
+}
+
+/* Project name */
+.title-project {
+  font-family: "Inter", sans-serif;
+  font-size: calc(268 * var(--u));
+  font-weight: 400;
+  line-height: normal;
+  color: #000;
+  white-space: nowrap;
+}
+
+/* Figma text style "title". Neue Haas Unica Pro is not a web font here;
+   it shows where it is installed, Inter otherwise. */
+.container-text {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: calc(10 * var(--u));
+  width: calc(768 * var(--u));
+  height: calc(195 * var(--u));
+  padding: calc(20 * var(--u));
+  font-family: "Neue Haas Unica Pro", "Inter", sans-serif;
+  font-size: calc(25 * var(--u));
+  font-weight: 400;
+  line-height: normal;
+  color: var(--colors-darkgray-text-default);
+}
+
+.container-text p {
+  margin: 0;
+}
+
+.container-text p:first-child {
+  white-space: nowrap;
+}
+
+.container-text p + p {
+  width: calc(440 * var(--u));
+}
+
+/* Image frame 1152 x 840; the picture (1493 x 840) is centered and cropped */
+.container-img {
+  width: calc(1152 * var(--u));
+  height: calc(840 * var(--u));
+  overflow: clip;
+}
+
+.LynxSR35-1 {
+  position: absolute;
+  left: calc(50% + 0.5 * var(--u));
+  top: 50%;
+  width: calc(1493 * var(--u));
+  height: calc(840 * var(--u));
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+}
+
+.container-buttons {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Link arrow: Figma rotates the right-pointing arrow by -45deg */
+.iconPlaceholder .icon-arrow-link {
+  left: 12.625px;
+  top: 12.7px;
+  width: 19.697px;
+  height: 16.3427px;
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
