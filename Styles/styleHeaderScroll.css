@@ -58,10 +58,11 @@
   transform: translateX(var(--logo-shift, 0px));
 }
 
-/* Everything except the logo */
-.Header > :not(.Logo),
-.Footer > :not(.container-icon-buttons),
-.Footer .container-icon-buttons > :not(.Logo) {
+/* Everything except the logo. Btn-text gets its fade transition in
+   styleButtonInteraction.css, next to its hover sweep. */
+.Header > :not(.Logo, .Btn-text),
+.Footer > :not(.container-icon-buttons, .Btn-text),
+.Footer .container-icon-buttons > :not(.Logo, .Btn-text) {
   transition: opacity var(--header-fade-duration) ease;
 }
 
