@@ -7,6 +7,7 @@
   --btn-hover-color: #ff00aa80; /* site hover accent, 50% opacity */
   --btn-hover-duration: 0.8s;
   --icon-hover-color: #ff00aa;  /* site hover accent, as on the logo */
+  --colors-201: #e8e8e8;        /* Figma variable "201" (icon_square fill) */
   --btn-disabled-bg: #f0f0f0;
   --btn-disabled-color: #a6a6a6;
 }
@@ -54,5 +55,21 @@
 }
 
 .icon-grid:hover {
+  background-color: var(--icon-hover-color);
+}
+
+/* Square icon (Figma "icon_square"): a 30 x 30 square in the 40 x 40
+   icon, drawn in CSS; turns pink on hover like the grid icon */
+.iconPlaceholder .Icon.icon_square {
+  display: block;
+  inset: 12.5%;
+  width: auto;
+  height: auto;
+  border-radius: 0.667px;
+  cursor: pointer;
+  background-color: var(--colors-201);
+}
+
+.iconPlaceholder .Icon.icon_square:hover {
   background-color: var(--icon-hover-color);
 }
