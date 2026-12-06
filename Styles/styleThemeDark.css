@@ -1,0 +1,14 @@
+/* Dark mode for the shared parts (header, footer, logo, Btn-text, icons).
+   Put class="theme-dark" on <body>. Colors from the Figma components
+   "Btn-text-dark-mode" etc.; hover and scroll interactions stay the same. */
+
+.theme-dark {
+  --colors-lightgray-text-default-dark-mode: #b7b7b7; /* Figma variable */
+  --text-default: var(--colors-lightgray-text-default-dark-mode);
+  --btn-text-bg: #3e3e3e;           /* Btn-text-dark-mode fill */
+  --logo-color: #fff;
+  --icon-color: #fff;
+  --btn-disabled-bg: #262626;       /* not in Figma: muted dark button */
+  --btn-disabled-color: #6e6e6e;
+  background-color: #000;
+}
