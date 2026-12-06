@@ -1,0 +1,91 @@
+/* Projects overview page (projects.html), built from the Figma frame
+   "Overview-projects" (portfolio-website, node 2190:3706).
+   Class names are the Figma layer names. Same frame system as
+   styleLanding.css: --u is one Figma pixel scaled to the page width,
+   elements sit at their Figma x/y (--x / --y in the HTML), vertically
+   centered around the frame's middle (y = 540).
+   Dark mode comes from styleThemeDark.css. Static only: no interaction
+   on the thumbnails yet. */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap");
+
+:root {
+  --thumbnail-placeholder-bg: #9d9d9d; /* Figma placeholder fill */
+}
+
+.Overview-projects {
+  container-type: inline-size;
+  --u: calc(100cqw / 1920);
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: calc(1080 * var(--u));
+  overflow: clip;
+}
+
+.Overview-projects .container-text,
+.Overview-projects .title-projects,
+.Overview-projects .icon-arrow-title,
+.Overview-projects .grid-container {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(50% + (var(--y) - 540) * var(--u));
+  margin: 0;
+}
+
+.Overview-projects .container-text {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: calc(768 * var(--u));
+  height: calc(195 * var(--u));
+  padding: calc(20 * var(--u));
+}
+
+.Overview-projects .container-text p {
+  width: calc(287 * var(--u));
+  margin: 0;
+}
+
+/* "PROJECTS" */
+.title-projects {
+  font-family: "Inter", sans-serif;
+  font-size: calc(268 * var(--u));
+  font-weight: 400;
+  line-height: normal;
+  color: #fff;
+  white-space: nowrap;
+}
+
+/* Big arrow next to the title (Figma: iconPlaceholder 193 x 193);
+   the exported arrow points right, Figma rotates it 90deg. */
+.icon-arrow-title {
+  width: calc(193 * var(--u));
+  height: calc(193 * var(--u));
+  overflow: clip;
+}
+
+.icon-arrow-title img {
+  position: absolute;
+  left: calc(50% - 2.78 * var(--u));
+  top: calc(50% - 2.22 * var(--u));
+  width: calc(146.212 * var(--u));
+  height: calc(121.314 * var(--u));
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+/* Project thumbnails: 6 per row */
+.grid-container {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(6, calc(195 * var(--u)));
+  grid-auto-rows: calc(195 * var(--u));
+  gap: calc(20 * var(--u));
+  width: calc(1920 * var(--u));
+  height: calc(410 * var(--u));
+  padding: 0 calc(20 * var(--u));
+}
+
+.container-project-thumbnail {
+  background-color: var(--thumbnail-placeholder-bg);
+}
