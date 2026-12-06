@@ -6,8 +6,13 @@
 @import url("https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap");
 
 :root {
-  --colors-darkgray-text-default: #4c4c4c; /* Figma variable colors/darkgray-text-default */
+  --colors-darkgray-text-default: #4c4c4c; /* Figma variable colors/darkgray-text-default(-light-mode) */
   --btn-text-bg: #e1e1e1;
+  /* Theme colors used by the shared parts (text, logo, icons).
+     Light mode here; Styles/styleThemeDark.css switches them. */
+  --text-default: var(--colors-darkgray-text-default);
+  --logo-color: #000;
+  --icon-color: var(--colors-darkgray-text-default);
 }
 
 /* Figma text style "copy-subtitle" */
@@ -16,7 +21,7 @@
   font-size: 18px;
   font-weight: 400;
   line-height: normal;
-  color: var(--colors-darkgray-text-default);
+  color: var(--text-default);
 }
 
 .visually-hidden {
@@ -204,7 +209,7 @@
    can change (see styleLogoInteraction.css). */
 .Radial-Repeat {
   display: block;
-  background-color: #000;
+  background-color: var(--logo-color);
   -webkit-mask: var(--src) center / 100% 100% no-repeat;
   mask: var(--src) center / 100% 100% no-repeat;
 }
