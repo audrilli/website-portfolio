@@ -4,7 +4,7 @@ Portfolio site for audreylohmann.ch. Plain HTML/CSS/JS, served and built with Vi
 
 ## Branches
 
-- `main` is the live site. Leave it untouched until Audrey decides to go live.
+- `main` is the live site: GitHub Pages publishes it, so every push to `main` goes live. Leave it untouched until Audrey decides to go live.
 - `production` is the working base: the current state of the new site. It is not merged into `main` yet.
 - New features get their own branch from `production` (e.g. `git checkout -b feature-name production`). Finished feature branches are merged back into `production`, not into `main`.
 - Feature branches are kept after merging, as a record of each feature.
@@ -26,6 +26,7 @@ Audrey reviews every change in VS Code before it goes anywhere else.
 ## Project notes
 
 - Run locally: `npm install`, then `npm run dev`. Pages use root-relative paths (`/Styles/...`), so open them through the dev server, not as files.
+- GitHub Pages serves the files from `main` as they are, without a Vite build. Bare imports like `three` work live only through the importmap in each page (CDN), so keep it when adding scripts.
 - Pages: `index.html`, `about.html`, project pages in `Projekte/`.
 - **One interaction = one JS file + one CSS file** (e.g. `Scripts/script-LetterFlip.js` + `Styles/styleLetterFlip.css`). Timings and colours go in CSS variables at the top of the CSS file, so Audrey can tune them there.
 - Landing page sections are built from Figma frames: class names are the Figma layer names, `--u` is one Figma pixel scaled to the page width, elements are placed with `--x` / `--y` (see `Styles/styleLanding.css`).
